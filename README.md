@@ -1,0 +1,12 @@
+# task-queue-api
+
+Enqueue a job over HTTP, let a separate worker process pick it up. Jobs are
+idempotent by key, so a retry cannot double-charge or double-post anything.
+
+```
+POST /jobs          {"kind": "render", "payload": {...}, "key": "order-42"}
+GET  /jobs/{id}     status, attempts, result
+```
+
+Workers claim with `BRPOPLPUSH` into a per-worker in-flight list, so a worker that
+dies mid-job leaves the job recoverable instead of lost.
