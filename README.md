@@ -10,3 +10,5 @@ GET  /jobs/{id}     status, attempts, result
 
 Workers claim with `BRPOPLPUSH` into a per-worker in-flight list, so a worker that
 dies mid-job leaves the job recoverable instead of lost.
+
+- trim the worker notes
