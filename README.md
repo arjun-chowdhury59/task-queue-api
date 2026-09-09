@@ -12,3 +12,5 @@ Workers claim with `BRPOPLPUSH` into a per-worker in-flight list, so a worker th
 dies mid-job leaves the job recoverable instead of lost.
 
 - trim the worker notes
+
+- clarify the queue notes
