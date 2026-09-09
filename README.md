@@ -14,3 +14,5 @@ dies mid-job leaves the job recoverable instead of lost.
 - trim the worker notes
 
 - clarify the queue notes
+
+- tip: `queue` needs a fresh index
