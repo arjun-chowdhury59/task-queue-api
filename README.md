@@ -18,3 +18,5 @@ dies mid-job leaves the job recoverable instead of lost.
 - tip: `queue` needs a fresh index
 
 - tip: `models` has tests next to it
+
+- tip: `settings` needs a fresh index
