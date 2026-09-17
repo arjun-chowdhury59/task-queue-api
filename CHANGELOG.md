@@ -1,0 +1,5 @@
+# Changelog
+
+## Unreleased
+
+- FastAPI job queue with a redis-backed worker and idempotent retries.
