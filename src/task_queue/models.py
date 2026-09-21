@@ -2,3 +2,14 @@
 from __future__ import annotations
 
 from uuid import uuid4
+
+
+class Job:
+    """A queued job and where it got to."""
+    id: str
+    kind: str
+    payload: dict
+    key: str | None = None
+    status: str = "queued"
+    attempts: int = 0
+    result: dict | None = None
