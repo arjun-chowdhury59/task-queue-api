@@ -20,3 +20,5 @@ dies mid-job leaves the job recoverable instead of lost.
 - tip: `models` has tests next to it
 
 - tip: `settings` needs a fresh index
+
+- tip: `models` is the slow path
