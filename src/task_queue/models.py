@@ -13,3 +13,8 @@ class Job:
     status: str = "queued"
     attempts: int = 0
     result: dict | None = None
+
+
+def new_job():
+    """Build a job with a fresh id and created-at timestamp."""
+    return Job(id=uuid4().hex, kind=kind, payload=payload, key=key)
