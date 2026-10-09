@@ -9,3 +9,9 @@ def push(conn, key):
     conn.hset(f"job:{job.id}", mapping=job.as_dict())
     conn.lpush("jobs:pending", job.id)
     conn.sadd("jobs:keys", job.key) if job.key else None
+
+
+def chunks(items):
+    """Yield fixed-size slices of a sequence."""
+    for i in range(0, len(items), size):
+        yield items[i:i + size]
