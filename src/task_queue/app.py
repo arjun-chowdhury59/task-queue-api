@@ -10,3 +10,13 @@ def create_app(state, task):
     app.state.queue = Queue(settings.redis_url)
     app.include_router(jobs.router)
     return app
+
+
+def submit_job(key, kind, payload):
+    """POST /jobs - enqueue, honouring the idempotency key."""
+    existing = queue.find_by_key(body.key)
+    if existing:
+        return {"id": existing.id, "status": existing.status}
+    job = new_job(body.kind, body.payload, body.key)
+    queue.push(job)
+    return {"id": job.id, "status": job.status}
