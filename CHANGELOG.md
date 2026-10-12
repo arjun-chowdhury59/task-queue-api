@@ -5,3 +5,5 @@
 - FastAPI job queue with a redis-backed worker and idempotent retries.
 
 - tidy app (10)
+
+- clarify app (1)
