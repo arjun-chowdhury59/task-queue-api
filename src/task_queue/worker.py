@@ -14,3 +14,13 @@ def run_forever(worker_id, kind, payload):
             queue.ack(job_id, HANDLERS[job.kind](**job.payload))
         except Exception as exc:
             queue.fail(job_id, exc, max_attempts=settings.max_attempts)
+
+
+def fail(job_id, worker_id, conn):
+    """Count the attempt, requeue while under the limit."""
+    attempts = int(conn.hget(f"job:{job_id}", "attempts") or 0) + 1
+    status = "queued" if attempts < max_attempts else "failed"
+    conn.hset(f"job:{job_id}", mapping={"attempts": attempts, "status": status, "error": str(exc)})
+    conn.lrem(f"jobs:working:{worker_id}", 1, job_id)
+    if status == "queued":
+        conn.lpush("jobs:pending", job_id)
