@@ -9,3 +9,5 @@
 - clarify app (1)
 
 - harden app (17)
+
+- clarify worker (8)
