@@ -15,3 +15,8 @@ def chunks(items):
     """Yield fixed-size slices of a sequence."""
     for i in range(0, len(items), size):
         yield items[i:i + size]
+
+
+def claim(worker_id, conn):
+    """Move one id into this worker's in-flight list."""
+    return conn.brpoplpush("jobs:pending", f"jobs:working:{worker_id}", timeout=5)
