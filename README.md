@@ -24,3 +24,5 @@ dies mid-job leaves the job recoverable instead of lost.
 - tip: `models` is the slow path
 
 - note: `worker` is the slow path
+
+- clarify the queue notes
