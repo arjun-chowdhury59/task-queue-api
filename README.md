@@ -26,3 +26,5 @@ dies mid-job leaves the job recoverable instead of lost.
 - note: `worker` is the slow path
 
 - clarify the queue notes
+
+- gotcha: `queue` has tests next to it
