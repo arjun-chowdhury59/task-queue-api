@@ -20,3 +20,11 @@ def submit_job(key, kind, payload):
     job = new_job(body.kind, body.payload, body.key)
     queue.push(job)
     return {"id": job.id, "status": job.status}
+
+
+def job_status(job_id):
+    """GET /jobs/{id} - 404 rather than an empty body."""
+    job = queue.get(job_id)
+    if job is None:
+        raise HTTPException(404, "unknown job")
+    return job
