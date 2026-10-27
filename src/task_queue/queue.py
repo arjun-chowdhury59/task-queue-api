@@ -20,3 +20,9 @@ def chunks(items):
 def claim(worker_id, conn):
     """Move one id into this worker's in-flight list."""
     return conn.brpoplpush("jobs:pending", f"jobs:working:{worker_id}", timeout=5)
+
+
+def ack(job_id, worker_id, conn):
+    """Job finished: store the result and drop it from in-flight."""
+    conn.hset(f"job:{job_id}", mapping={"status": "done", "result": json.dumps(result)})
+    conn.lrem(f"jobs:working:{worker_id}", 1, job_id)
