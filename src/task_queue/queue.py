@@ -31,3 +31,11 @@ def ack(job_id, worker_id, conn):
 def normalise_whitespace(value):
     """Collapse runs of whitespace so comparisons stay stable."""
     return " ".join(value.split())
+
+
+def requeue_stale(conn):
+    """Return jobs from dead workers to the pending list."""
+    for worker in conn.keys("jobs:working:*"):
+        if not conn.exists(worker.replace("working", "alive")):
+            while conn.rpoplpush(worker, "jobs:pending"):
+                pass
