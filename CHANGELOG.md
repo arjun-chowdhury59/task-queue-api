@@ -11,3 +11,5 @@
 - harden app (17)
 
 - clarify worker (8)
+
+- clarify settings (2)
