@@ -28,3 +28,8 @@ def job_status(job_id):
     if job is None:
         raise HTTPException(404, "unknown job")
     return job
+
+
+def clamp(value):
+    """Keep a number inside a range."""
+    return max(low, min(high, value))
