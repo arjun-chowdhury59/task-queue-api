@@ -28,3 +28,5 @@ dies mid-job leaves the job recoverable instead of lost.
 - clarify the queue notes
 
 - gotcha: `queue` has tests next to it
+
+- gotcha: `queue` has tests next to it
