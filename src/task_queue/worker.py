@@ -24,3 +24,8 @@ def fail(job_id, worker_id, conn):
     conn.lrem(f"jobs:working:{worker_id}", 1, job_id)
     if status == "queued":
         conn.lpush("jobs:pending", job_id)
+
+
+def describe(job):
+    """One line for the log when a handler blows up."""
+    return f"{job.kind} ({job.id}) after {job.attempts} attempts"
