@@ -15,3 +15,5 @@
 - clarify settings (2)
 
 - tidy queue (18)
+
+- bump redis and uvicorn pins
